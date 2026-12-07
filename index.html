@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بِطَاقَاتُ عِلْمِ القَافِيَةِ وَالضَّرُورَاتِ الشِّعْرِيَّةِ — أَنْكِي التَّفَاعُلِيُّ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-soft: #f0f5f1;
+      --border: #d9e4dc;
+      --text: #16241c;
+      --text-muted: #52685b;
+      --primary: #0f5132;
+      --primary-hover: #0b3d26;
+      --primary-soft: #e6f4ec;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+      --info: #0369a1;
+      --info-soft: #e0f2fe;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --shadow: 0 10px 30px rgba(15, 81, 50, 0.08);
+      --radius: 18px;
+      --font-ui: 'Cairo', 'Tahoma', 'Arial', sans-serif;
+      --font-arabic: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1511;
+      --surface: #14211a;
+      --surface-soft: #1b2c23;
+      --border: #283f32;
+      --text: #edf5ef;
+      --text-muted: #9eb5a7;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --primary-soft: #123322;
+      --gold: #fbbf24;
+      --gold-soft: #36280d;
+      --danger: #fb7185;
+      --danger-soft: #3b131e;
+      --info: #38bdf8;
+      --info-soft: #0e2d3f;
+      --purple: #c084fc;
+      --purple-soft: #2c1644;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-ui); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.7; transition: background 0.25s ease, color 0.25s ease; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04); }
+    .topbar-inner { max-width: 1060px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-badge { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #0f5132, #198754); color: #fff; display: grid; place-items: center; font-family: var(--font-arabic); font-size: 22px; font-weight: 700; flex-shrink: 0; }
+    .brand-title { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--text); }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+    .nav-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { border: 1px solid transparent; background: transparent; color: var(--text-muted); font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; padding: 7px 13px; border-radius: 10px; cursor: pointer; transition: all 0.2s ease; }
+    .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); border-color: rgba(15, 81, 50, 0.2); }
+    .icon-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font-size: 16px; cursor: pointer; display: grid; place-items: center; transition: transform 0.15s ease, background 0.2s ease; }
+    .icon-btn:hover { transform: translateY(-1px); }
+    .container { max-width: 1060px; margin: 0 auto; padding: 22px 18px 48px; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { background: linear-gradient(135deg, #0d462b 0%, #146c43 60%, #0f5132 100%); color: #ffffff; border-radius: var(--radius); padding: 24px 26px; margin-bottom: 22px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .hero h1 { font-family: var(--font-arabic); font-size: 30px; line-height: 1.4; margin-bottom: 6px; }
+    .hero p { font-size: 14px; opacity: 0.92; max-width: 560px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill { background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 92px; }
+    .stat-pill .num { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .stat-pill .lbl { font-size: 11.5px; opacity: 0.9; }
+    .hero-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 12px; padding: 10px 18px; font-family: var(--font-ui); font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.18s ease; }
+    .btn-gold { background: #f59e0b; color: #1c1917; }
+    .btn-gold:hover { background: #d97706; color: #fff; }
+    .btn-outline-light { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { border-color: var(--primary); }
+    .legend-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
+    .legend-title { font-weight: 800; color: var(--text-muted); margin-left: 4px; }
+    .hl-rawi { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    .hl-wasl { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    .hl-khuruj { background: #f3e8ff; color: #6b21a8; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    .hl-ridf { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    .hl-tasis { background: #d1fae5; color: #065f46; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    .hl-dakhil { background: #ccfbf1; color: #115e59; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    .hl-focus { background: #fce7f3; color: #9d174d; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    [data-theme="dark"] .hl-rawi { background: #5c1922; color: #fecdd3; }
+    [data-theme="dark"] .hl-wasl { background: #172f54; color: #bfdbfe; }
+    [data-theme="dark"] .hl-khuruj { background: #3b1d5e; color: #e9d5ff; }
+    [data-theme="dark"] .hl-ridf { background: #4a310c; color: #fde68a; }
+    [data-theme="dark"] .hl-tasis { background: #0f3d2e; color: #a7f3d0; }
+    [data-theme="dark"] .hl-dakhil { background: #133c3b; color: #99f6e4; }
+    [data-theme="dark"] .hl-focus { background: #521735; color: #fbcfe8; }
+    .decks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .deck-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03); transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+    .deck-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--primary); }
+    .deck-head { display: flex; align-items: flex-start; gap: 12px; }
+    .deck-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-soft); display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+    .deck-title { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.4; }
+    .deck-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+    .deck-counts { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+    .count-chip { padding: 3px 9px; border-radius: 999px; }
+    .chip-new { background: var(--info-soft); color: var(--info); }
+    .chip-due { background: var(--gold-soft); color: var(--gold); }
+    .chip-master { background: var(--primary-soft); color: var(--primary); }
+    .progress-track { height: 7px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #0f5132, #22c55e); border-radius: 999px; transition: width 0.35s ease; }
+    .deck-footer { display: flex; gap: 8px; }
+    .deck-footer .btn { flex: 1; padding: 9px 12px; font-size: 13.5px; }
+    .study-wrap { max-width: 780px; margin: 0 auto; }
+    .study-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .study-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .study-deck-name { font-weight: 800; font-size: 15px; color: var(--primary); }
+    .study-progress-text { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+    .flashcard { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); padding: 26px 26px 22px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; position: relative; }
+    .card-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card-tag { background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .card-state-badge { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .card-question { font-family: var(--font-arabic); font-size: 25px; line-height: 1.85; color: var(--text); text-align: center; padding: 8px 4px; }
+    .verse-box { background: var(--surface-soft); border-right: 4px solid var(--primary); border-radius: 12px; padding: 14px 18px; font-family: var(--font-arabic); font-size: 22px; line-height: 1.95; text-align: center; color: var(--text); }
+    .hint-box { background: var(--gold-soft); border: 1px dashed var(--gold); color: var(--text); border-radius: 12px; padding: 11px 16px; font-size: 14.5px; display: none; }
+    .hint-box.visible { display: block; animation: fadeIn 0.2s ease; }
+    .answer-section { display: none; border-top: 2px dashed var(--border); padding-top: 18px; gap: 14px; flex-direction: column; }
+    .answer-section.visible { display: flex; animation: fadeIn 0.22s ease; }
+    .answer-label { font-size: 13px; font-weight: 800; color: var(--primary); }
+    .card-answer { font-family: var(--font-arabic); font-size: 21px; line-height: 1.95; color: var(--text); }
+    .mnemonic-box { background: var(--primary-soft); border: 1px solid rgba(15, 81, 50, 0.22); border-radius: 12px; padding: 12px 16px; font-size: 14.5px; line-height: 1.75; }
+    .mnemonic-box strong { color: var(--primary); display: block; margin-bottom: 2px; font-size: 13px; }
+    .study-controls { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .pre-flip-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .pre-flip-actions .btn-primary { min-width: 220px; padding: 13px 24px; font-size: 15.5px; }
+    .rating-grid { display: none; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .rating-grid.visible { display: grid; }
+    .rate-btn { border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; font-family: var(--font-ui); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: transform 0.15s ease, box-shadow 0.15s ease; background: var(--surface); color: var(--text); }
+    .rate-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08); }
+    .rate-btn .r-title { font-size: 15px; font-weight: 800; }
+    .rate-btn .r-int { font-size: 12px; opacity: 0.85; font-weight: 600; }
+    .rate-btn .r-key { font-size: 11px; opacity: 0.6; }
+    .rate-again { background: var(--danger-soft); color: var(--danger); border-color: rgba(190, 18, 60, 0.25); }
+    .rate-hard  { background: var(--gold-soft); color: var(--gold); border-color: rgba(180, 83, 9, 0.25); }
+    .rate-good  { background: var(--primary-soft); color: var(--primary); border-color: rgba(15, 81, 50, 0.25); }
+    .rate-easy  { background: var(--info-soft); color: var(--info); border-color: rgba(3, 105, 161, 0.25); }
+    .kbd-hint { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .done-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 36px 24px; text-align: center; box-shadow: var(--shadow); display: none; }
+    .done-card.visible { display: block; }
+    .done-card .done-emoji { font-size: 48px; margin-bottom: 10px; }
+    .done-card h2 { font-family: var(--font-arabic); font-size: 28px; margin-bottom: 8px; }
+    .done-card p { color: var(--text-muted); margin-bottom: 20px; }
+    .browser-toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .search-input, .select-input { font-family: var(--font-ui); font-size: 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .search-input { flex: 1; min-width: 220px; }
+    .browser-list { display: flex; flex-direction: column; gap: 12px; }
+    .browser-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; cursor: pointer; transition: border-color 0.18s ease; }
+    .browser-item:hover { border-color: var(--primary); }
+    .browser-item-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .browser-item-q { font-family: var(--font-arabic); font-size: 20px; line-height: 1.8; }
+    .browser-item-body { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-family: var(--font-arabic); font-size: 19px; line-height: 1.9; }
+    .browser-item.open .browser-item-body { display: block; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; text-align: center; }
+    .stat-box .big { font-size: 30px; font-weight: 800; color: var(--primary); }
+    .stat-box .small { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .panel h3 { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+    .deck-stat-row { margin-bottom: 12px; }
+    .deck-stat-top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+    .backup-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); display: none; place-items: center; z-index: 80; padding: 16px; }
+    .modal-backdrop.visible { display: grid; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; max-width: 420px; width: 100%; box-shadow: var(--shadow); }
+    .modal h3 { font-size: 18px; margin-bottom: 8px; }
+    .modal p { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: #16241c; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 90; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 24px; }
+      .card-question { font-size: 21px; }
+      .verse-box { font-size: 19px; }
+      .card-answer { font-size: 19px; }
+      .rating-grid { grid-template-columns: repeat(2, 1fr); }
+      .flashcard { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-badge">ق</div>
+        <div>
+          <div class="brand-title">عِلْمُ القَافِيَةِ — أَنْكِي التَّفَاعُلِيُّ</div>
+          <div class="brand-sub">٨١ بِطَاقَةً شَامِلَةً بِالتَّشْكِيلِ الكَامِلِ وَالتَّكْرَارِ المُتَبَاعِدِ</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="التنقل الرئيسي">
+        <button class="nav-btn active" data-view="decks">المَجْمُوعَاتُ</button>
+        <button class="nav-btn" data-view="study">الدِّرَاسَةُ</button>
+        <button class="nav-btn" data-view="browser">تَصَفُّحٌ وَبَحْثٌ</button>
+        <button class="nav-btn" data-view="stats">الإِحْصَائِيَّاتُ</button>
+        <button class="icon-btn" id="themeToggle" title="تَبْدِيلُ المَظْهَرِ">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-decks" class="view active">
+      <div class="hero">
+        <div>
+          <h1>بِطَاقَاتُ عِلْمِ القَافِيَةِ وَالضَّرُورَاتِ الشِّعْرِيَّةِ</h1>
+          <p>مُرَاجَعَةٌ ذَكِيَّةٌ عَلَى نِظَامِ أَنْكِي (SM-2) تَجْمَعُ جَمِيعَ المُصْطَلَحَاتِ، وَالشَّوَاهِدَ الشِّعْرِيَّةَ، وَالتَّنْبِيهَاتِ الصَّفِّيَّةَ، وَجُسُورَ الحِفْظِ السَّرِيعِ بِدُونِ تَكْرَارٍ.</p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" id="btnStudyAllDue">▶ ابْدَأِ المُرَاجَعَةَ الشَّامِلَةَ المُسْتَحَقَّةَ</button>
+            <button class="btn btn-outline-light" id="btnStudyAllRandom">🔀 تَدْرِيبٌ عَشْوَائِيٌّ لِجَمِيعِ البِطَاقَاتِ</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill"><div class="num" id="heroDue">0</div><div class="lbl">مُسْتَحَقٌّ اليَوْمَ</div></div>
+          <div class="stat-pill"><div class="num" id="heroMastered">0</div><div class="lbl">بِطَاقَةٌ مُتْقَنَةٌ</div></div>
+          <div class="stat-pill"><div class="num" id="heroTotal">0</div><div class="lbl">إِجْمَالِيُّ البِطَاقَاتِ</div></div>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-title">دَلِيلُ الأَلْوَانِ فِي الشَّوَاهِدِ:</span>
+        <span class="hl-rawi">الرَّوِيُّ</span>
+        <span class="hl-wasl">الوَصْلُ</span>
+        <span class="hl-khuruj">الخُرُوجُ</span>
+        <span class="hl-ridf">الرِّدْفُ</span>
+        <span class="hl-tasis">التَّأْسِيسُ</span>
+        <span class="hl-dakhil">الدَّخِيلُ</span>
+        <span class="hl-focus">مَوْضِعُ الشَّاهِدِ / القَافِيَةِ</span>
+      </div>
+
+      <div class="decks-grid" id="decksGrid"></div>
+    </section>
+
+    <section id="view-study" class="view">
+      <div class="study-wrap">
+        <div class="study-header">
+          <button class="btn btn-soft" id="btnBackToDecks">→ العَوْدَةُ لِلْمَجْمُوعَاتِ</button>
+          <div class="study-meta">
+            <span class="study-deck-name" id="studyDeckTitle">جَمِيعُ المَجْمُوعَاتِ</span>
+            <span class="study-progress-text" id="studyCounter">٠ / ٠</span>
+          </div>
+        </div>
+        <div class="progress-track" style="margin-bottom: 16px;">
+          <div class="progress-fill" id="studyProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="flashcard" id="flashcardBox">
+          <div>
+            <div class="card-top-row">
+              <span class="card-tag" id="cardTag">—</span>
+              <span class="card-state-badge" id="cardStateLabel">جَدِيدَةٌ</span>
+            </div>
+            <div class="card-question" id="cardQuestion"></div>
+            <div class="verse-box" id="cardVerse"></div>
+            <div class="hint-box" id="cardHintBox"><strong>💡 تَلْمِيحٌ: </strong><span id="cardHintText"></span></div>
+          </div>
+          <div class="answer-section" id="answerSection">
+            <div class="answer-label">✅ الإِجَابَةُ التَّفْصِيلِيَّةُ:</div>
+            <div class="card-answer" id="cardAnswer"></div>
+            <div class="mnemonic-box">
+              <strong>🔑 جِسْرُ الحِفْظِ السَّرِيعِ (القَاعِدَةُ الذَّهَبِيَّةُ):</strong>
+              <span id="cardMnemonic"></span>
+            </div>
+          </div>
+        </div>
+        <div class="done-card" id="doneCard">
+          <div class="done-emoji">🎉</div>
+          <h2>أَحْسَنْتَ! أَتْمَمْتَ جَلْسَةَ المُرَاجَعَةِ</h2>
+          <p id="doneSummary">لَقَدْ رَاجَعْتَ جَمِيعَ البِطَاقَاتِ المُسْتَحَقَّةِ فِي هَذِهِ المَجْمُوعَةِ.</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnPracticeAgain">🔄 مُرَاجَعَةٌ حُرَّةٌ لِهَذِهِ المَجْمُوعَةِ</button>
+            <button class="btn btn-soft" id="btnDoneToDecks">العَوْدَةُ لِلْمَجْمُوعَاتِ</button>
+          </div>
+        </div>
+        <div class="study-controls" id="studyControls">
+          <div class="pre-flip-actions" id="preFlipActions">
+            <button class="btn btn-soft" id="btnShowHint">💡 تَلْمِيحٌ (H)</button>
+            <button class="btn btn-primary" id="btnShowAnswer">إِظْهَارُ الإِجَابَةِ (المَسَافَةُ)</button>
+          </div>
+          <div class="rating-grid" id="ratingGrid">
+            <button class="rate-btn rate-again" data-rate="1"><span class="r-title">أَعِدْ</span><span class="r-int" id="int1">فِي نَفْسِ الجَلْسَةِ</span><span class="r-key">مِفْتَاحُ ١</span></button>
+            <button class="rate-btn rate-hard" data-rate="2"><span class="r-title">صَعْبٌ</span><span class="r-int" id="int2">—</span><span class="r-key">مِفْتَاحُ ٢</span></button>
+            <button class="rate-btn rate-good" data-rate="3"><span class="r-title">جَيِّدٌ</span><span class="r-int" id="int3">—</span><span class="r-key">مِفْتَاحُ ٣</span></button>
+            <button class="rate-btn rate-easy" data-rate="4"><span class="r-title">سَهْلٌ</span><span class="r-int" id="int4">—</span><span class="r-key">مِفْتَاحُ ٤</span></button>
+          </div>
+          <div class="kbd-hint">اخْتِصَارَاتُ لَوْحَةِ المَفَاتِيحِ: [المَسَافَةُ] لِإِظْهَارِ الإِجَابَةِ • [H] لِلتَّلْمِيحِ • [١ – ٤] لِلتَّقْيِيمِ</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-browser" class="view">
+      <div class="browser-toolbar">
+        <input type="text" class="search-input" id="searchInput" placeholder="ابْحَثْ عَنْ أَيِّ مُصْطَلَحٍ أَوْ شَاهِدٍ (يَعْمَلُ بِدُونِ تَشْكِيلٍ أَيْضًا)..." />
+        <select class="select-input" id="deckFilter"><option value="all">جَمِيعُ المَجْمُوعَاتِ (٨١ بِطَاقَةً)</option></select>
+      </div>
+      <div id="browserCount" style="font-size:13px; color:var(--text-muted); margin-bottom:12px; font-weight:700;"></div>
+      <div class="browser-list" id="browserList"></div>
+    </section>
+
+    <section id="view-stats" class="view">
+      <div class="stats-grid">
+        <div class="stat-box"><div class="big" id="stTotalCards">0</div><div class="small">إِجْمَالِيُّ البِطَاقَاتِ</div></div>
+        <div class="stat-box"><div class="big" id="stReviewed">0</div><div class="small">مَرَّاتُ المُرَاجَعَةِ</div></div>
+        <div class="stat-box"><div class="big" id="stMastered">0</div><div class="small">بِطَاقَاتٌ مُتْقَنَةٌ</div></div>
+        <div class="stat-box"><div class="big" id="stDue">0</div><div class="small">مُسْتَحَقَّةٌ الآنَ</div></div>
+      </div>
+      <div class="panel"><h3>تَقَدُّمُ الإِتْقَانِ حَسَبَ المَجْمُوعَةِ</h3><div id="statsByDeck"></div></div>
+      <div class="panel">
+        <h3>النَّسْخُ الاِحْتِيَاطِيُّ وَإِدَارَةُ التَّقَدُّمِ</h3>
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">يُحْفَظُ تَقَدُّمُكَ تِلْقَائِيًّا فِي المُتَصَفِّحِ. يُمْكِنُكَ تَصْدِيرُ التَّقَدُّمِ كَمَلَفِّ JSON لِنَقْلِهِ بَيْنَ الهَاتِفِ وَالحَاسُوبِ.</p>
+        <div class="backup-actions">
+          <button class="btn btn-primary" id="btnExport">⬇ تَصْدِيرُ التَّقَدُّمِ (JSON)</button>
+          <button class="btn btn-soft" id="btnImportTrigger">⬆ اسْتِيرَادُ التَّقَدُّمِ</button>
+          <input type="file" id="importFileInput" accept="application/json" style="display:none" />
+          <button class="btn rate-again" id="btnResetOpen" style="padding:10px 16px; flex-direction:row;">🗑️ إِعَادَةُ ضَبْطِ التَّقَدُّمِ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal">
+      <h3>تَأْكِيدُ إِعَادَةِ الضَّبْطِ</h3>
+      <p>هَلْ أَنْتَ مُتَأَكِّدٌ مِنْ مَسْحِ جَمِيعِ سِجِلَّاتِ المُرَاجَعَةِ وَالبَدْءِ مِنْ جَدِيدٍ؟ لَا يُمْكِنُ التَّرَاجُعُ عَنْ هَذَا الإِجْرَاءِ.</p>
+      <div class="modal-actions">
+        <button class="btn btn-soft" id="btnCancelReset">إِلْغَاءٌ</button>
+        <button class="btn rate-again" id="btnConfirmReset" style="padding:10px 18px; flex-direction:row;">نَعَمْ، امْسَحِ التَّقَدُّمَ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/decks.js"></script>
+  <script src="data/cards-1.js"></script>
+  <script src="data/cards-2.js"></script>
+  <script>
+    const DECKS = window.QAFIYAH_DECKS || [];
+    const CARDS = [...(window.QAFIYAH_CARDS_1 || []), ...(window.QAFIYAH_CARDS_2 || [])];
+    const STORAGE_KEY = 'ilm_alqafiyah_anki_v1';
+    const THEME_KEY = 'ilm_alqafiyah_theme_v1';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    let progress = loadProgress();
+    let currentView = 'decks';
+    let session = { deckId: 'all', mode: 'due', queue: [], doneCount: 0, initialTotal: 0, currentCard: null, flipped: false, hintShown: false };
+
+    function safeGetStorage(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function safeSetStorage(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+    function loadProgress() {
+      const raw = safeGetStorage(STORAGE_KEY);
+      if (!raw) return { cards: {}, totalReviews: 0 };
+      try { const p = JSON.parse(raw); return { cards: p.cards || {}, totalReviews: p.totalReviews || 0 }; } catch (e) { return { cards: {}, totalReviews: 0 }; }
+    }
+    function saveProgress() { safeSetStorage(STORAGE_KEY, JSON.stringify(progress)); }
+    function getCardState(id) { return progress.cards[id] || { reps: 0, interval: 0, ease: 2.5, due: 0, lapses: 0 }; }
+    function isDue(id) { const st = getCardState(id); return st.reps === 0 || st.due <= Date.now(); }
+    function isMastered(id) { const st = getCardState(id); return st.reps >= 2 && st.interval >= 4; }
+
+    function computeNextSM2(state, rating) {
+      let { reps, interval, ease, lapses } = state;
+      if (rating === 1) {
+        return { reps: 0, interval: 0, ease: Math.max(1.3, ease - 0.2), lapses: (lapses || 0) + 1, due: Date.now(), requeue: true };
+      }
+      if (reps === 0) { interval = rating === 2 ? 0.5 : (rating === 3 ? 1 : 4); reps = 1; }
+      else if (reps === 1) { interval = rating === 2 ? 1 : (rating === 3 ? 3 : 6); reps = 2; }
+      else {
+        if (rating === 2) { interval = Math.max(1, Math.round(interval * 1.2)); ease = Math.max(1.3, ease - 0.15); }
+        else if (rating === 3) { interval = Math.max(2, Math.round(interval * ease)); }
+        else { interval = Math.max(4, Math.round(interval * ease * 1.3)); ease = Math.min(3.2, ease + 0.15); }
+        reps += 1;
+      }
+      return { reps, interval, ease, lapses, due: Date.now() + interval * DAY_MS, requeue: false };
+    }
+
+    function toArabicDigits(num) { const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩']; return String(num).replace(/\d/g, d => map[Number(d)]); }
+    function formatIntervalAr(days) {
+      if (days <= 0) return 'فِي نَفْسِ الجَلْسَةِ';
+      if (days < 1) return '١٢ سَاعَةً';
+      if (days === 1) return 'يَوْمٌ وَاحِدٌ';
+      if (days === 2) return 'يَوْمَانِ';
+      if (days <= 10) return toArabicDigits(days) + ' أَيَّامٍ';
+      return toArabicDigits(days) + ' يَوْمًا';
+    }
+    function stripDiacritics(str) {
+      return str.replace(/<[^>]+>/g, ' ').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().trim();
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(showToast._timer); showToast._timer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+      if (viewName === 'decks') renderDecks();
+      if (viewName === 'browser') renderBrowser();
+      if (viewName === 'stats') renderStats();
+      if (viewName === 'study' && !session.currentCard && session.queue.length === 0) startSession('all', 'due');
+    }
+
+    function renderDecks() {
+      document.getElementById('heroTotal').textContent = toArabicDigits(CARDS.length);
+      document.getElementById('heroDue').textContent = toArabicDigits(CARDS.filter(c => isDue(c.id)).length);
+      document.getElementById('heroMastered').textContent = toArabicDigits(CARDS.filter(c => isMastered(c.id)).length);
+      const grid = document.getElementById('decksGrid'); grid.innerHTML = '';
+      DECKS.forEach(deck => {
+        const dCards = CARDS.filter(c => c.deck === deck.id);
+        const newCount = dCards.filter(c => getCardState(c.id).reps === 0).length;
+        const dueCount = dCards.filter(c => isDue(c.id) && getCardState(c.id).reps > 0).length;
+        const masterCount = dCards.filter(c => isMastered(c.id)).length;
+        const pct = dCards.length ? Math.round((masterCount / dCards.length) * 100) : 0;
+        const el = document.createElement('div');
+        el.className = 'deck-card';
+        el.innerHTML = `
+          <div>
+            <div class="deck-head"><div class="deck-icon">${deck.icon}</div><div><div class="deck-title">${deck.title}</div><div class="deck-sub">${deck.subtitle}</div></div></div>
+            <div class="deck-counts" style="margin-top:12px;">
+              <span class="count-chip chip-new">جَدِيدٌ: ${toArabicDigits(newCount)}</span>
+              <span class="count-chip chip-due">لِلْمُرَاجَعَةِ: ${toArabicDigits(dueCount)}</span>
+              <span class="count-chip chip-master">مُتْقَنٌ: ${toArabicDigits(masterCount)} / ${toArabicDigits(dCards.length)}</span>
+            </div>
+            <div class="progress-track" style="margin-top:10px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="deck-footer">
+            <button class="btn btn-primary" data-study-deck="${deck.id}" data-mode="due">▶ دِرَاسَةٌ</button>
+            <button class="btn btn-soft" data-study-deck="${deck.id}" data-mode="practice">🔀 تَدْرِيبٌ حُرٌّ</button>
+          </div>`;
+        grid.appendChild(el);
+      });
+    }
+
+    function startSession(deckId, mode) {
+      let pool = deckId === 'all' ? [...CARDS] : CARDS.filter(c => c.deck === deckId);
+      if (mode === 'due') pool = pool.filter(c => isDue(c.id));
+      else { for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } }
+      session = { deckId, mode, queue: pool, doneCount: 0, initialTotal: pool.length, currentCard: null, flipped: false, hintShown: false };
+      const deckObj = DECKS.find(d => d.id === deckId);
+      document.getElementById('studyDeckTitle').textContent = deckObj ? deckObj.title : (mode === 'due' ? 'المُرَاجَعَةُ الشَّامِلَةُ المُسْتَحَقَّةُ' : 'تَدْرِيبٌ عَشْوَائِيٌّ شَامِلٌ');
+      switchView('study');
+      nextCard();
+    }
+
+    function nextCard() {
+      const cardBox = document.getElementById('flashcardBox'), doneBox = document.getElementById('doneCard'), controls = document.getElementById('studyControls');
+      if (session.queue.length === 0) {
+        session.currentCard = null; cardBox.style.display = 'none'; controls.style.display = 'none'; doneBox.classList.add('visible');
+        document.getElementById('studyProgressBar').style.width = '100%';
+        document.getElementById('studyCounter').textContent = `${toArabicDigits(session.doneCount)} / ${toArabicDigits(session.initialTotal)}`;
+        document.getElementById('doneSummary').textContent = session.initialTotal === 0
+          ? 'لَا تُوجَدُ بِطَاقَاتٌ مُسْتَحَقَّةٌ حَالِيًّا فِي هَذِهِ المَجْمُوعَةِ. يُمْكِنُكَ بَدْءُ تَدْرِيبٍ حُرٍّ لِتَثْبِيتِ الحِفْظِ!'
+          : `أَتْمَمْتَ مُرَاجَعَةَ ${toArabicDigits(session.initialTotal)} بِطَاقَةٍ بِنَجَاحٍ!`;
+        return;
+      }
+      cardBox.style.display = 'flex'; controls.style.display = 'flex'; doneBox.classList.remove('visible');
+      session.currentCard = session.queue.shift(); session.flipped = false; session.hintShown = false;
+      const c = session.currentCard, st = getCardState(c.id);
+      document.getElementById('cardTag').textContent = c.tag;
+      document.getElementById('cardStateLabel').textContent = st.reps === 0 ? '🆕 بِطَاقَةٌ جَدِيدَةٌ' : isMastered(c.id) ? '⭐ مُتْقَنَةٌ (فَاصِلٌ: ' + formatIntervalAr(st.interval) + ')' : '🔁 قَيْدَ التَّثْبِيتِ (مُرَاجَعَاتٌ: ' + toArabicDigits(st.reps) + ')';
+      document.getElementById('cardQuestion').innerHTML = c.front;
+      const verseEl = document.getElementById('cardVerse');
+      if (c.verse) { verseEl.style.display = 'block'; verseEl.innerHTML = c.verse; } else { verseEl.style.display = 'none'; }
+      document.getElementById('cardHintText').textContent = c.hint;
+      document.getElementById('cardHintBox').classList.remove('visible');
+      document.getElementById('cardAnswer').innerHTML = c.back;
+      document.getElementById('cardMnemonic').textContent = c.mnemonic;
+      document.getElementById('answerSection').classList.remove('visible');
+      document.getElementById('preFlipActions').style.display = 'flex';
+      document.getElementById('ratingGrid').classList.remove('visible');
+      [1, 2, 3, 4].forEach(r => { document.getElementById('int' + r).textContent = formatIntervalAr(computeNextSM2(st, r).interval); });
+      const pct = session.initialTotal ? Math.round((session.doneCount / session.initialTotal) * 100) : 0;
+      document.getElementById('studyProgressBar').style.width = pct + '%';
+      document.getElementById('studyCounter').textContent = `${toArabicDigits(session.doneCount + 1)} / ${toArabicDigits(session.initialTotal)}`;
+    }
+
+    function revealHint() { if (!session.currentCard || session.flipped) return; session.hintShown = true; document.getElementById('cardHintBox').classList.add('visible'); }
+    function revealAnswer() { if (!session.currentCard || session.flipped) return; session.flipped = true; document.getElementById('answerSection').classList.add('visible'); document.getElementById('preFlipActions').style.display = 'none'; document.getElementById('ratingGrid').classList.add('visible'); }
+    function rateCurrentCard(rating) {
+      if (!session.currentCard || !session.flipped) return;
+      const c = session.currentCard, next = computeNextSM2(getCardState(c.id), rating);
+      progress.cards[c.id] = { reps: next.reps, interval: next.interval, ease: next.ease, lapses: next.lapses, due: next.due };
+      progress.totalReviews = (progress.totalReviews || 0) + 1; saveProgress();
+      if (next.requeue) { session.queue.splice(Math.min(2, session.queue.length), 0, c); showToast('سَتَظْهَرُ البِطَاقَةُ مُجَدَّدًا بَعْدَ قَلِيلٍ لِتَثْبِيتِهَا'); }
+      else { session.doneCount += 1; }
+      nextCard();
+    }
+
+    function initDeckFilter() {
+      const sel = document.getElementById('deckFilter');
+      DECKS.forEach(d => { const opt = document.createElement('option'); opt.value = d.id; opt.textContent = d.title; sel.appendChild(opt); });
+    }
+
+    function renderBrowser() {
+      const q = stripDiacritics(document.getElementById('searchInput').value), deckVal = document.getElementById('deckFilter').value;
+      const filtered = CARDS.filter(c => (deckVal === 'all' || c.deck === deckVal) && (!q || stripDiacritics(c.front + ' ' + c.verse + ' ' + c.back + ' ' + c.mnemonic + ' ' + c.tag).includes(q)));
+      document.getElementById('browserCount').textContent = `عَدَدُ النَّتَائِجِ: ${toArabicDigits(filtered.length)} مِنْ ${toArabicDigits(CARDS.length)} بِطَاقَةٍ (انْقُرْ عَلَى أَيِّ بِطَاقَةٍ لِفَتْحِ الإِجَابَةِ)`;
+      const list = document.getElementById('browserList'); list.innerHTML = '';
+      if (filtered.length === 0) { list.innerHTML = '<div class="panel" style="text-align:center; color:var(--text-muted);">لَا تُوجَدُ نَتَائِجُ مُطَابِقَةٌ لِبَحْثِكَ.</div>'; return; }
+      filtered.forEach(c => {
+        const deckObj = DECKS.find(d => d.id === c.deck);
+        const item = document.createElement('div'); item.className = 'browser-item';
+        item.innerHTML = `
+          <div class="browser-item-head"><span class="card-tag">${c.tag}</span><span style="font-size:12px; color:var(--text-muted); font-weight:700;">${deckObj ? deckObj.title : ''}</span></div>
+          <div class="browser-item-q">${c.front}</div>
+          <div class="browser-item-body">${c.verse ? `<div class="verse-box" style="margin-bottom:12px; font-size:19px;">${c.verse}</div>` : ''}<div>${c.back}</div><div class="mnemonic-box" style="margin-top:12px;"><strong>🔑 جِسْرُ الحِفْظِ:</strong> ${c.mnemonic}</div></div>`;
+        item.addEventListener('click', () => item.classList.toggle('open'));
+        list.appendChild(item);
+      });
+    }
+
+    function renderStats() {
+      document.getElementById('stTotalCards').textContent = toArabicDigits(CARDS.length);
+      document.getElementById('stReviewed').textContent = toArabicDigits(progress.totalReviews || 0);
+      document.getElementById('stMastered').textContent = toArabicDigits(CARDS.filter(c => isMastered(c.id)).length);
+      document.getElementById('stDue').textContent = toArabicDigits(CARDS.filter(c => isDue(c.id)).length);
+      const box = document.getElementById('statsByDeck'); box.innerHTML = '';
+      DECKS.forEach(d => {
+        const dc = CARDS.filter(c => c.deck === d.id), dm = dc.filter(c => isMastered(c.id)).length, pct = dc.length ? Math.round((dm / dc.length) * 100) : 0;
+        const row = document.createElement('div'); row.className = 'deck-stat-row';
+        row.innerHTML = `<div class="deck-stat-top"><span>${d.icon} ${d.title}</span><span>${toArabicDigits(dm)} / ${toArabicDigits(dc.length)} (${toArabicDigits(pct)}٪)</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+        box.appendChild(row);
+      });
+    }
+
+    function applyTheme(theme) { document.documentElement.setAttribute('data-theme', theme); document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙'; safeSetStorage(THEME_KEY, theme); }
+
+    document.getElementById('brandHome').addEventListener('click', () => switchView('decks'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark'));
+    document.getElementById('btnStudyAllDue').addEventListener('click', () => startSession('all', 'due'));
+    document.getElementById('btnStudyAllRandom').addEventListener('click', () => startSession('all', 'practice'));
+    document.getElementById('btnBackToDecks').addEventListener('click', () => switchView('decks'));
+    document.getElementById('btnDoneToDecks').addEventListener('click', () => switchView('decks'));
+    document.getElementById('btnPracticeAgain').addEventListener('click', () => startSession(session.deckId, 'practice'));
+    document.getElementById('decksGrid').addEventListener('click', e => { const btn = e.target.closest('[data-study-deck]'); if (btn) startSession(btn.dataset.studyDeck, btn.dataset.mode); });
+    document.getElementById('btnShowHint').addEventListener('click', revealHint);
+    document.getElementById('btnShowAnswer').addEventListener('click', revealAnswer);
+    document.getElementById('ratingGrid').addEventListener('click', e => { const btn = e.target.closest('[data-rate]'); if (btn) rateCurrentCard(Number(btn.dataset.rate)); });
+    document.getElementById('searchInput').addEventListener('input', renderBrowser);
+    document.getElementById('deckFilter').addEventListener('change', renderBrowser);
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'ilm-alqafiyah-anki-progress.json'; a.click(); URL.revokeObjectURL(url);
+      showToast('تَمَّ تَصْدِيرُ مَلَفِّ التَّقَدُّمِ بِنَجَاحٍ');
+    });
+    document.getElementById('btnImportTrigger').addEventListener('click', () => document.getElementById('importFileInput').click());
+    document.getElementById('importFileInput').addEventListener('change', e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data && typeof data === 'object' && data.cards) { progress = { cards: data.cards, totalReviews: data.totalReviews || 0 }; saveProgress(); renderStats(); renderDecks(); showToast('تَمَّ اسْتِيرَادُ التَّقَدُّمِ بِنَجَاحٍ!'); }
+          else showToast('صِيغَةُ المَلَفِّ غَيْرُ صَالِحَةٍ');
+        } catch (err) { showToast('تَعَذَّرَتْ قِرَاءَةُ المَلَفِّ'); }
+      };
+      reader.readAsText(file); e.target.value = '';
+    });
+
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('btnResetOpen').addEventListener('click', () => resetModal.classList.add('visible'));
+    document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('visible'));
+    document.getElementById('btnConfirmReset').addEventListener('click', () => {
+      progress = { cards: {}, totalReviews: 0 }; saveProgress(); resetModal.classList.remove('visible'); renderStats(); renderDecks(); showToast('تَمَّتْ إِعَادَةُ ضَبْطِ التَّقَدُّمِ بِالكَامِلِ');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (currentView !== 'study' || !session.currentCard) return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); if (!session.flipped) revealAnswer(); }
+      else if (e.key === 'h' || e.key === 'H' || e.key === 'ا') revealHint();
+      else if (session.flipped && ['1', '2', '3', '4'].includes(e.key)) rateCurrentCard(Number(e.key));
+    });
+
+    applyTheme(safeGetStorage(THEME_KEY) || 'light');
+    initDeckFilter();
+    renderDecks();
+  </script>
+</body>
+</html>
